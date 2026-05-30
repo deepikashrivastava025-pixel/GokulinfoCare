@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+{% block title %}{{ patient.full_name }} — MIRA{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+
+    <!-- Breadcrumb + actions -->
+    <div class="d-flex align-items-center mb-4 gap-3 flex-wrap">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href="/">Patients</a></li>
+          <li class="breadcrumb-item active">{{ patient.full_name }}</li>
+        </ol>
+      </nav>
+      <div class="ms-auto d-flex gap-2">
+        <a href="/patients/{{ patient.id }}/edit" class="btn btn-outline-secondary btn-sm">
+          <i class="bi bi-pencil me-1"></i>Edit
+        </a>
+        <button
+          onclick="confirmDelete({{ patient.id }}, '{{ patient.full_name | replace("'", "\\'") }}')"
+          class="btn btn-outline-danger btn-sm">
+          <i class="bi bi-trash me-1"></i>Delete
+        </button>
+      </div>
+    </div>
+
+    <!-- ── Patient card ───────────────────────────────────── -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-header bg-primary text-white d-flex align-items-center gap-2">
+        <i class="bi bi-person-circle fs-5"></i>
+        <span class="fw-semibold">{{ patient.full_name }}</span>
+        <span class="badge bg-white text-primary ms-auto">ID #{{ patient.id }}</span>
+      </div>
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <p class="text-muted small mb-1">Full Name</p>
+            <p class="fw-semibold mb-0">{{ patient.full_name }}</p>
+          </div>
+          <div class="col-md-4">
+            <p class="text-muted small mb-1">Date of Birth</p>
+            <p class="fw-semibold mb-0">{{ patient.date_of_birth }}</p>
+          </div>
+          <div class="col-md-4">
+            <p class="text-muted small mb-1">Email</p>
+            <p class="fw-semibold mb-0">
+              <a href="mailto:{{ patient.email }}">{{ patient.email }}</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Blood test results ─────────────────────────────── -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-header bg-light fw-semibold">
+        <i class="bi bi-droplet-fill text-danger me-2"></i>Blood Test Results
+      </div>
+      <div class="card-body py-4">
+        <div class="row g-4 text-center">
+
+          <!-- Glucose -->
+          <div class="col-md-4">
+            {% if patient.glucose < 70 %}
+              {% set bg = "bg-warning bg-opacity-10 border-warning" %}
+              {% set badge = "bg-warning text-dark" %}
+              {% set label = "Low" %}
+            {% elif patient.glucose > 100 %}
+              {% set bg = "bg-danger bg-opacity-10 border-danger" %}
+              {% set badge = "bg-danger" %}
+              {% set label = "High" %}
+            {% else %}
+              {% set bg = "bg-success bg-opacity-10 border-success" %}
+              {% set badge = "bg-success" %}
+              {% set label = "Normal" %}
+            {% endif %}
+            <div class="p-3 rounded-3 border {{ bg }}">
+              <div class="display-6 fw-bold">{{ patient.glucose }}</div>
+              <div class="text-muted small">mg/dL</div>
+              <div class="fw-semibold mt-1">Glucose</div>
+              <span class="badge {{ badge }} mt-1">{{ label }}</span>
+            </div>
+          </div>
+
+          <!-- Haemoglobin -->
+          <div class="col-md-4">
+            {% if patient.haemoglobin < 12 %}
+              {% set bg = "bg-warning bg-opacity-10 border-warning" %}
+              {% set badge = "bg-warning text-dark" %}
+              {% set label = "Low" %}
+            {% elif patient.haemoglobin > 17.5 %}
+              {% set bg = "bg-danger bg-opacity-10 border-danger" %}
+              {% set badge = "bg-danger" %}
+              {% set label = "High" %}
+            {% else %}
+              {% set bg = "bg-success bg-opacity-10 border-success" %}
+              {% set badge = "bg-success" %}
+              {% set label = "Normal" %}
+            {% endif %}
+            <div class="p-3 rounded-3 border {{ bg }}">
+              <div class="display-6 fw-bold">{{ patient.haemoglobin }}</div>
+              <div class="text-muted small">g/dL</div>
+              <div class="fw-semibold mt-1">Haemoglobin</div>
+              <span class="badge {{ badge }} mt-1">{{ label }}</span>
+            </div>
+          </div>
+
+          <!-- Cholesterol -->
+          <div class="col-md-4">
+            {% if patient.cholesterol >= 240 %}
+              {% set bg = "bg-danger bg-opacity-10 border-danger" %}
+              {% set badge = "bg-danger" %}
+              {% set label = "High" %}
+            {% elif patient.cholesterol >= 200 %}
+              {% set bg = "bg-warning bg-opacity-10 border-warning" %}
+              {% set badge = "bg-warning text-dark" %}
+              {% set label = "Borderline" %}
+            {% else %}
+              {% set bg = "bg-success bg-opacity-10 border-success" %}
+              {% set badge = "bg-success" %}
+              {% set label = "Desirable" %}
+            {% endif %}
+            <div class="p-3 rounded-3 border {{ bg }}">
+              <div class="display-6 fw-bold">{{ patient.cholesterol }}</div>
+              <div class="text-muted small">mg/dL</div>
+              <div class="fw-semibold mt-1">Cholesterol</div>
+              <span class="badge {{ badge }} mt-1">{{ label }}</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ── AI Remarks ─────────────────────────────────────── -->
+    <div class="card shadow-sm">
+      <div class="card-header bg-light fw-semibold">
+        <i class="bi bi-robot text-primary me-2"></i>AI-Generated Health Remarks
+      </div>
+      <div class="card-body">
+        {% if patient.remarks %}
+          <p class="mb-3">{{ patient.remarks }}</p>
+        {% else %}
+          <p class="text-muted">No remarks available.</p>
+        {% endif %}
+        <div class="alert alert-warning mb-0 small d-flex gap-2 align-items-start">
+          <i class="bi bi-exclamation-triangle-fill flex-shrink-0 mt-1"></i>
+          <span>
+            This is an AI-generated assessment for <strong>informational purposes only</strong>.
+            Always consult a qualified healthcare professional for medical diagnosis and treatment.
+          </span>
+        </div>
+      </div>
+      {% if patient.created_at %}
+      <div class="card-footer text-muted small">
+        Created: {{ patient.created_at.strftime('%d %b %Y, %H:%M') }}
+        {% if patient.updated_at %}
+          &nbsp;·&nbsp; Last updated: {{ patient.updated_at.strftime('%d %b %Y, %H:%M') }}
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+
+<!-- ── Delete confirmation modal ──────────────────────────── -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-sm modal-dialog-centered">
+    <div class="modal-content border-0 shadow">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i>Confirm Delete
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-1">Delete patient record for</p>
+        <p class="fw-bold" id="deletePatientName"></p>
+        <p class="text-muted small mb-0">This action cannot be undone.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+        <form id="deleteForm" method="post">
+          <button type="submit" class="btn btn-danger btn-sm">
+            <i class="bi bi-trash me-1"></i>Delete
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,101 @@
+/* ── MIRA — Custom Styles ──────────────────────────────────────────── */
+
+body {
+  background-color: #f4f6fb;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* ── Navbar ──────────────────────────────────────────────────────── */
+.navbar-brand {
+  font-size: 1.35rem;
+  letter-spacing: 1px;
+}
+
+/* ── Cards ───────────────────────────────────────────────────────── */
+.card {
+  border: none;
+  border-radius: 12px;
+  transition: box-shadow 0.2s ease;
+}
+
+.card-header {
+  border-radius: 12px 12px 0 0 !important;
+  font-size: 0.95rem;
+}
+
+/* ── Table ───────────────────────────────────────────────────────── */
+.table th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+}
+
+.table td {
+  vertical-align: middle;
+}
+
+/* ── Badges ──────────────────────────────────────────────────────── */
+.badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* ── Blood-result metric boxes ───────────────────────────────────── */
+.result-box {
+  border-radius: 12px;
+  transition: transform 0.15s ease;
+}
+
+.result-box:hover {
+  transform: translateY(-2px);
+}
+
+/* ── Forms ───────────────────────────────────────────────────────── */
+.form-control:focus,
+.form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+.input-group-text {
+  background-color: #e9ecef;
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+/* ── Breadcrumb ──────────────────────────────────────────────────── */
+.breadcrumb {
+  font-size: 0.875rem;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+/* ── Footer ──────────────────────────────────────────────────────── */
+.footer {
+  font-size: 0.82rem;
+}
+
+/* ── Utility ─────────────────────────────────────────────────────── */
+.text-truncate-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Responsive tweaks ───────────────────────────────────────────── */
+@media (max-width: 576px) {
+  .display-6 {
+    font-size: 1.8rem;
+  }
+}

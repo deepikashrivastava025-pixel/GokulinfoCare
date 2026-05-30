@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+{% block title %}Add Patient — MIRA{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/">Patients</a></li>
+        <li class="breadcrumb-item active">Add New Patient</li>
+      </ol>
+    </nav>
+
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <i class="bi bi-person-plus-fill me-2"></i>
+        <strong>New Patient Record</strong>
+      </div>
+      <div class="card-body p-4">
+
+        <form method="post" action="/patients/create" novalidate>
+
+          <!-- ── Personal Information ─────────────────────── -->
+          <h6 class="text-primary fw-semibold mb-3">
+            <i class="bi bi-person me-1"></i>Personal Information
+          </h6>
+          <div class="row g-3 mb-4">
+
+            <div class="col-md-6">
+              <label class="form-label" for="full_name">
+                Full Name <span class="text-danger">*</span>
+              </label>
+              <input
+                type="text"
+                id="full_name"
+                name="full_name"
+                class="form-control {% if errors and errors.full_name %}is-invalid{% endif %}"
+                value="{{ form_data.full_name if form_data else '' }}"
+                placeholder="e.g. Jane Smith"
+                required
+              />
+              {% if errors and errors.full_name %}
+                <div class="invalid-feedback">{{ errors.full_name }}</div>
+              {% endif %}
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="date_of_birth">
+                Date of Birth <span class="text-danger">*</span>
+              </label>
+              <input
+                type="date"
+                id="date_of_birth"
+                name="date_of_birth"
+                class="form-control {% if errors and errors.date_of_birth %}is-invalid{% endif %}"
+                value="{{ form_data.date_of_birth if form_data else '' }}"
+                max="{{ today }}"
+                required
+              />
+              {% if errors and errors.date_of_birth %}
+                <div class="invalid-feedback">{{ errors.date_of_birth }}</div>
+              {% endif %}
+            </div>
+
+            <div class="col-12">
+              <label class="form-label" for="email">
+                Email Address <span class="text-danger">*</span>
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-control {% if errors and errors.email %}is-invalid{% endif %}"
+                value="{{ form_data.email if form_data else '' }}"
+                placeholder="patient@example.com"
+                required
+              />
+              {% if errors and errors.email %}
+                <div class="invalid-feedback">{{ errors.email }}</div>
+              {% endif %}
+            </div>
+
+          </div>
+
+          <!-- ── Blood Test Results ───────────────────────── -->
+          <h6 class="text-danger fw-semibold mb-3 border-top pt-3">
+            <i class="bi bi-droplet-fill me-1"></i>Blood Test Results
+          </h6>
+          <div class="row g-3 mb-4">
+
+            <div class="col-md-4">
+              <label class="form-label" for="glucose">
+                Glucose <span class="text-danger">*</span>
+              </label>
+              <div class="input-group">
+                <input
+                  type="number"
+                  step="0.1"
+                  min="0.1"
+                  id="glucose"
+                  name="glucose"
+                  class="form-control {% if errors and errors.glucose %}is-invalid{% endif %}"
+                  value="{{ form_data.glucose if form_data else '' }}"
+                  placeholder="e.g. 90"
+                  required
+                />
+                <span class="input-group-text">mg/dL</span>
+                {% if errors and errors.glucose %}
+                  <div class="invalid-feedback">{{ errors.glucose }}</div>
+                {% endif %}
+              </div>
+              <div class="form-text">Normal fasting: 70–100 mg/dL</div>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label" for="haemoglobin">
+                Haemoglobin <span class="text-danger">*</span>
+              </label>
+              <div class="input-group">
+                <input
+                  type="number"
+                  step="0.1"
+                  min="0.1"
+                  id="haemoglobin"
+                  name="haemoglobin"
+                  class="form-control {% if errors and errors.haemoglobin %}is-invalid{% endif %}"
+                  value="{{ form_data.haemoglobin if form_data else '' }}"
+                  placeholder="e.g. 14"
+                  required
+                />
+                <span class="input-group-text">g/dL</span>
+                {% if errors and errors.haemoglobin %}
+                  <div class="invalid-feedback">{{ errors.haemoglobin }}</div>
+                {% endif %}
+              </div>
+              <div class="form-text">Normal: 12–17.5 g/dL</div>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label" for="cholesterol">
+                Cholesterol <span class="text-danger">*</span>
+              </label>
+              <div class="input-group">
+                <input
+                  type="number"
+                  step="0.1"
+                  min="0.1"
+                  id="cholesterol"
+                  name="cholesterol"
+                  class="form-control {% if errors and errors.cholesterol %}is-invalid{% endif %}"
+                  value="{{ form_data.cholesterol if form_data else '' }}"
+                  placeholder="e.g. 180"
+                  required
+                />
+                <span class="input-group-text">mg/dL</span>
+                {% if errors and errors.cholesterol %}
+                  <div class="invalid-feedback">{{ errors.cholesterol }}</div>
+                {% endif %}
+              </div>
+              <div class="form-text">Desirable: &lt;200 mg/dL</div>
+            </div>
+
+          </div>
+
+          <!-- AI notice -->
+          <div class="alert alert-info d-flex gap-2 align-items-start">
+            <i class="bi bi-robot fs-5 mt-1 flex-shrink-0"></i>
+            <div>
+              <strong>AI Health Analysis</strong><br>
+              On submission, our AI analyses the blood-test values and automatically generates
+              a health remark in the <em>Remarks</em> column.
+            </div>
+          </div>
+
+          <!-- Buttons -->
+          <div class="d-flex gap-2 mt-2">
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-save me-1"></i>Save &amp; Generate AI Remarks
+            </button>
+            <a href="/" class="btn btn-outline-secondary">Cancel</a>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

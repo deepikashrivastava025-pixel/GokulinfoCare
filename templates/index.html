@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block title %}Patient Records — MIRA{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h3 mb-1 fw-bold">Patient Records</h1>
+    <p class="text-muted mb-0">{{ patients | length }} record(s) found</p>
+  </div>
+  <a href="/patients/create" class="btn btn-primary">
+    <i class="bi bi-plus-lg me-1"></i>Add Patient
+  </a>
+</div>
+
+{% if patients %}
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-primary">
+        <tr>
+          <th class="ps-3">#</th>
+          <th>Full Name</th>
+          <th>Date of Birth</th>
+          <th>Email</th>
+          <th class="text-center">Glucose<br><small class="fw-normal text-muted">(mg/dL)</small></th>
+          <th class="text-center">Haemoglobin<br><small class="fw-normal text-muted">(g/dL)</small></th>
+          <th class="text-center">Cholesterol<br><small class="fw-normal text-muted">(mg/dL)</small></th>
+          <th>AI Remarks</th>
+          <th class="text-center">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in patients %}
+        <tr>
+          <td class="ps-3 text-muted small">{{ p.id }}</td>
+          <td class="fw-semibold">{{ p.full_name }}</td>
+          <td class="text-muted small">{{ p.date_of_birth }}</td>
+          <td class="text-muted small">{{ p.email }}</td>
+
+          <!-- Glucose badge -->
+          <td class="text-center">
+            {% if p.glucose < 70 %}
+              <span class="badge bg-warning text-dark">{{ p.glucose }}</span>
+            {% elif p.glucose > 100 %}
+              <span class="badge bg-danger">{{ p.glucose }}</span>
+            {% else %}
+              <span class="badge bg-success">{{ p.glucose }}</span>
+            {% endif %}
+          </td>
+
+          <!-- Haemoglobin badge -->
+          <td class="text-center">
+            {% if p.haemoglobin < 12 %}
+              <span class="badge bg-warning text-dark">{{ p.haemoglobin }}</span>
+            {% elif p.haemoglobin > 17.5 %}
+              <span class="badge bg-danger">{{ p.haemoglobin }}</span>
+            {% else %}
+              <span class="badge bg-success">{{ p.haemoglobin }}</span>
+            {% endif %}
+          </td>
+
+          <!-- Cholesterol badge -->
+          <td class="text-center">
+            {% if p.cholesterol >= 240 %}
+              <span class="badge bg-danger">{{ p.cholesterol }}</span>
+            {% elif p.cholesterol >= 200 %}
+              <span class="badge bg-warning text-dark">{{ p.cholesterol }}</span>
+            {% else %}
+              <span class="badge bg-success">{{ p.cholesterol }}</span>
+            {% endif %}
+          </td>
+
+          <!-- Remarks (truncated) -->
+          <td style="max-width:220px;">
+            {% if p.remarks %}
+              <span class="text-truncate d-block small" title="{{ p.remarks }}">
+                {{ p.remarks[:90] }}{% if p.remarks | length > 90 %}&hellip;{% endif %}
+              </span>
+            {% else %}
+              <span class="text-muted">—</span>
+            {% endif %}
+          </td>
+
+          <!-- Actions -->
+          <td class="text-center">
+            <a href="/patients/{{ p.id }}" class="btn btn-sm btn-outline-info me-1" title="View">
+              <i class="bi bi-eye"></i>
+            </a>
+            <a href="/patients/{{ p.id }}/edit" class="btn btn-sm btn-outline-secondary me-1" title="Edit">
+              <i class="bi bi-pencil"></i>
+            </a>
+            <button
+              onclick="confirmDelete({{ p.id }}, '{{ p.full_name | replace("'", "\\'") }}')"
+              class="btn btn-sm btn-outline-danger"
+              title="Delete">
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% else %}
+<!-- Empty state -->
+<div class="text-center py-5">
+  <i class="bi bi-person-x display-1 text-muted"></i>
+  <h4 class="mt-3 text-muted">No patient records yet</h4>
+  <p class="text-muted">Add your first patient to get started.</p>
+  <a href="/patients/create" class="btn btn-primary mt-2">
+    <i class="bi bi-plus-lg me-1"></i>Add First Patient
+  </a>
+</div>
+{% endif %}
+
+<!-- ── Delete confirmation modal ──────────────────────────── -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-sm modal-dialog-centered">
+    <div class="modal-content border-0 shadow">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title" id="deleteModalLabel">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i>Confirm Delete
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-1">Are you sure you want to delete</p>
+        <p class="fw-bold" id="deletePatientName"></p>
+        <p class="text-muted small mb-0">This action cannot be undone.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+        <form id="deleteForm" method="post">
+          <button type="submit" class="btn btn-danger btn-sm">
+            <i class="bi bi-trash me-1"></i>Delete
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
